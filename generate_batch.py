@@ -5,13 +5,42 @@ import random
 import re
 
 # --- Configuration ---
-START_DATE = datetime.date(2026, 2, 14)
-DAYS = 100
+JSON_FILE = "data/questions.json"
+JS_FILE = "data/questions.js"
+DEFAULT_START_DATE = datetime.date(2026, 2, 14)
+
+def get_start_date():
+    if os.path.exists(JSON_FILE):
+        try:
+            with open(JSON_FILE, "r") as f:
+                data = json.load(f)
+            dates = []
+            for item in data:
+                if "date" in item:
+                    parts = item["date"].split(".")
+                    if len(parts) == 3:
+                        dates.append(datetime.date(int(parts[0]), int(parts[1]), int(parts[2])))
+            if dates:
+                latest = max(dates)
+                return latest + datetime.timedelta(days=1)
+        except Exception as e:
+            print(f"Error parsing dates from {JSON_FILE}: {e}")
+    return DEFAULT_START_DATE
+
+START_DATE = get_start_date()
+
+# Calculate days: cover up to today (JST) + 100 days of stock
+today_jst = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+if START_DATE <= today_jst:
+    DAYS = (today_jst - START_DATE).days + 1 + 100
+else:
+    DAYS = 100
+
 ARTICLES_PER_DAY = 5
 IDEAS_FILE = "ideas.txt"
-JSON_FILE = "data/questions.json"
 POSTS_DIR = "posts"
 TEMPLATE_FILE = "post_template.html"
+
 
 # --- Content Generators ---
 def generate_slug(topic, date_str):
@@ -329,6 +358,13 @@ final_json = new_json_entries + json_data
 
 with open(JSON_FILE, "w") as f:
     json.dump(final_json, f, indent=4, ensure_ascii=False)
+
+# Sync questions.js
+with open(JS_FILE, "w", encoding="utf-8") as f:
+    f.write("const questionsData = ")
+    json.dump(final_json, f, indent=4, ensure_ascii=False)
+    f.write(";\n")
+
 
 # Remove used ideas
 # Sort used indices desc to delete safely
