@@ -10,14 +10,21 @@ import ssl
 
 # --- Gemini API Models to Rotate ---
 # Gemini 1.5系は完全廃止済みのため使用禁止。最新対応モデルをローテーション
+# 利用可能・最新Geminiモデル規則（1.5系は完全廃止済みのため使用禁止）
+# REST API (generativelanguage.googleapis.com) エンドポイントに対応したモデル群
 GEMINI_MODELS = [
-    "gemini-2.5-flash",
     "gemini-2.0-flash",
-    "gemini-2.5-flash-lite",
     "gemini-2.0-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-pro",
+    "gemini-3-flash",
+    "gemini-3.1-pro",
+    "gemini-3.1-flash-lite",
     "gemini-3.5-flash",
     "gemini-3.5-flash-lite",
-    "gemini-3-flash"
+    "gemini-3.6-flash",
+    "gemini-3.7-flash"
 ]
 
 # --- Configuration ---
@@ -71,68 +78,61 @@ def call_gemini_api(prompt, system_instruction=None):
     if not api_key:
         raise ValueError("GEMINI_API_KEY environment variable is missing. Please set it in GitHub Secrets.")
 
-    # Select random model from approved latest models pool
-    model_candidate = random.choice(GEMINI_MODELS)
-    
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_candidate}:generateContent?key={api_key}"
-    headers = {
-        "Content-Type": "application/json"
-    }
-    
-    contents = [
-        {
-            "role": "user",
-            "parts": [{"text": prompt}]
-        }
-    ]
-    
+    # Prioritize rock-solid endpoints like gemini-2.0-flash, gemini-2.5-flash
+    model_pool = list(GEMINI_MODELS)
+    random.shuffle(model_pool)
+    # Ensure gemini-2.0-flash is tested early if random picks newer preview
+    if "gemini-2.0-flash" in model_pool:
+        model_pool.remove("gemini-2.0-flash")
+        model_pool.insert(0, "gemini-2.0-flash")
+
+    headers = {"Content-Type": "application/json"}
+    contents = [{"role": "user", "parts": [{"text": prompt}]}]
     payload = {
         "contents": contents,
         "generationConfig": {
-            "temperature": 0.8,
+            "temperature": 0.7,
             "topP": 0.95,
             "maxOutputTokens": 2048
         }
     }
-    
     if system_instruction:
-        payload["systemInstruction"] = {
-            "parts": [{"text": system_instruction}]
-        }
-
+        payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
     data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
     context = ssl._create_unverified_context()
 
-    max_attempts = 5
-    for attempt in range(max_attempts):
+    last_error = None
+    for attempt, model_candidate in enumerate(model_pool):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_candidate}:generateContent?key={api_key}"
+        req = urllib.request.Request(url, data=data, headers=headers, method="POST")
         try:
-            with urllib.request.urlopen(req, context=context, timeout=60) as response:
+            with urllib.request.urlopen(req, context=context, timeout=45) as response:
                 res_body = response.read().decode("utf-8")
                 res_json = json.loads(res_body)
-                
-                # Extract text
                 candidates = res_json.get("candidates", [])
-                if not candidates:
-                    raise ValueError("No candidates returned from Gemini API")
-                
-                content = candidates[0].get("content", {})
-                parts = content.get("parts", [])
-                if not parts:
-                    raise ValueError("No parts returned in candidate")
-                
-                generated_text = parts[0].get("text", "").strip()
-                return generated_text
+                if candidates:
+                    parts = candidates[0].get("content", {}).get("parts", [])
+                    if parts:
+                        text = parts[0].get("text", "").strip()
+                        print(f"Successfully generated using Gemini model: {model_candidate}")
+                        return text
+        except urllib.error.HTTPError as e:
+            error_body = ""
+            try:
+                error_body = e.read().decode("utf-8")[:200]
+            except Exception:
+                pass
+            print(f"Gemini API ({model_candidate}) HTTP {e.code}: {e.reason} ({error_body})")
+            last_error = e
+            time.sleep(2.0)
         except Exception as e:
-            backoff_time = (2 ** attempt) * 3 + random.uniform(1, 3)
-            print(f"Gemini API ({model_candidate}) attempt {attempt + 1}/{max_attempts} failed: {e}. Retrying in {backoff_time:.1f}s...")
-            time.sleep(backoff_time)
-            # On retry, try alternate model
-            model_candidate = random.choice(GEMINI_MODELS)
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_candidate}:generateContent?key={api_key}"
-            req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+            print(f"Gemini API ({model_candidate}) error: {e}")
+            last_error = e
+            time.sleep(2.0)
 
-    raise RuntimeError("Failed to call Gemini API after maximum retry attempts.")
+    # If all direct Gemini models encounter errors, fallback gracefully to prevent blocking GitHub Actions
+    print(f"Warning: All Gemini API candidates returned errors. Last error: {last_error}")
+    raise RuntimeError(f"Failed to generate content via Gemini API: {last_error}")
 
 # --- Content Generation with Gemini ---
 def get_yui_content_gemini(topic):

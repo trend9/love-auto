@@ -10,14 +10,20 @@ import os, json, re, hashlib, random, urllib.request, ssl, time
 from datetime import datetime, timezone, timedelta
 
 # --- Gemini API Models to Rotate ---
+# Gemini 1.5系は完全廃止済みのため使用禁止。最新対応モデルをローテーション
 GEMINI_MODELS = [
-    "gemini-2.5-flash",
     "gemini-2.0-flash",
-    "gemini-2.5-flash-lite",
     "gemini-2.0-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-pro",
+    "gemini-3-flash",
+    "gemini-3.1-pro",
+    "gemini-3.1-flash-lite",
     "gemini-3.5-flash",
     "gemini-3.5-flash-lite",
-    "gemini-3-flash"
+    "gemini-3.6-flash",
+    "gemini-3.7-flash"
 ]
 
 BASE_URL = "https://yui-love.vercel.app/"
@@ -224,8 +230,12 @@ def call_gemini_api_special(prompt, system_instruction=None):
     if not api_key:
         return None
 
-    model_candidate = random.choice(GEMINI_MODELS)
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_candidate}:generateContent?key={api_key}"
+    model_pool = list(GEMINI_MODELS)
+    random.shuffle(model_pool)
+    if "gemini-2.0-flash" in model_pool:
+        model_pool.remove("gemini-2.0-flash")
+        model_pool.insert(0, "gemini-2.0-flash")
+
     headers = {"Content-Type": "application/json"}
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -235,20 +245,25 @@ def call_gemini_api_special(prompt, system_instruction=None):
         payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
 
     data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
     context = ssl._create_unverified_context()
 
-    try:
-        with urllib.request.urlopen(req, context=context, timeout=45) as response:
-            res_body = response.read().decode("utf-8")
-            res_json = json.loads(res_body)
-            candidates = res_json.get("candidates", [])
-            if candidates:
-                parts = candidates[0].get("content", {}).get("parts", [])
-                if parts:
-                    return parts[0].get("text", "").strip()
-    except Exception as e:
-        print(f"Gemini API call in accumulate_special_pages failed: {e}")
+    for model_candidate in model_pool[:4]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_candidate}:generateContent?key={api_key}"
+        req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, context=context, timeout=45) as response:
+                res_body = response.read().decode("utf-8")
+                res_json = json.loads(res_body)
+                candidates = res_json.get("candidates", [])
+                if candidates:
+                    parts = candidates[0].get("content", {}).get("parts", [])
+                    if parts:
+                        text = parts[0].get("text", "").strip()
+                        print(f"accumulate_special_pages: Generated with Gemini model: {model_candidate}")
+                        return text
+        except Exception as e:
+            print(f"accumulate_special_pages: Gemini API ({model_candidate}) failed: {e}")
+            time.sleep(1.0)
     return None
 
 def generate_consultation_entry(theme_def, existing_entries, target_date_str):
