@@ -12,8 +12,6 @@ from datetime import datetime, timezone, timedelta
 # --- Gemini API Models to Rotate ---
 # Gemini 1.5系は完全廃止済みのため使用禁止。最新対応モデルをローテーション
 GEMINI_MODELS = [
-    "gemini-2.0-flash",
-    "gemini-2.0-flash-lite",
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
     "gemini-2.5-pro",
@@ -232,14 +230,16 @@ def call_gemini_api_special(prompt, system_instruction=None):
 
     model_pool = list(GEMINI_MODELS)
     random.shuffle(model_pool)
-    if "gemini-2.0-flash" in model_pool:
-        model_pool.remove("gemini-2.0-flash")
-        model_pool.insert(0, "gemini-2.0-flash")
 
     headers = {"Content-Type": "application/json"}
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.85, "topP": 0.95, "maxOutputTokens": 1024}
+        "generationConfig": {
+            "temperature": 0.8,
+            "topP": 0.95,
+            "maxOutputTokens": 2048,
+            "responseMimeType": "application/json"
+        }
     }
     if system_instruction:
         payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}

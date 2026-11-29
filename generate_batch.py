@@ -10,11 +10,7 @@ import ssl
 
 # --- Gemini API Models to Rotate ---
 # Gemini 1.5系は完全廃止済みのため使用禁止。最新対応モデルをローテーション
-# 利用可能・最新Geminiモデル規則（1.5系は完全廃止済みのため使用禁止）
-# REST API (generativelanguage.googleapis.com) エンドポイントに対応したモデル群
 GEMINI_MODELS = [
-    "gemini-2.0-flash",
-    "gemini-2.0-flash-lite",
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
     "gemini-2.5-pro",
@@ -78,13 +74,9 @@ def call_gemini_api(prompt, system_instruction=None):
     if not api_key:
         raise ValueError("GEMINI_API_KEY environment variable is missing. Please set it in GitHub Secrets.")
 
-    # Prioritize rock-solid endpoints like gemini-2.0-flash, gemini-2.5-flash
+    # Shuffle models pool for healthy rotation
     model_pool = list(GEMINI_MODELS)
     random.shuffle(model_pool)
-    # Ensure gemini-2.0-flash is tested early if random picks newer preview
-    if "gemini-2.0-flash" in model_pool:
-        model_pool.remove("gemini-2.0-flash")
-        model_pool.insert(0, "gemini-2.0-flash")
 
     headers = {"Content-Type": "application/json"}
     contents = [{"role": "user", "parts": [{"text": prompt}]}]
@@ -93,7 +85,8 @@ def call_gemini_api(prompt, system_instruction=None):
         "generationConfig": {
             "temperature": 0.7,
             "topP": 0.95,
-            "maxOutputTokens": 2048
+            "maxOutputTokens": 4096,
+            "responseMimeType": "application/json"
         }
     }
     if system_instruction:
@@ -165,11 +158,23 @@ def get_yui_content_gemini(topic):
     
     # Strip markdown fence if included
     cleaned = raw_text.strip()
-    if cleaned.startswith("```"):
-        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
-        cleaned = re.sub(r"\s*```$", "", cleaned)
-    
-    data = json.loads(cleaned)
+    if "```" in cleaned:
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.MULTILINE)
+        cleaned = re.sub(r"\s*```$", "", cleaned, flags=re.MULTILINE)
+        cleaned = cleaned.strip()
+
+    try:
+        data = json.loads(cleaned)
+    except Exception as e:
+        # Fallback to json regex extractor if wrapped
+        match = re.search(r"(\{.*\})", cleaned, re.DOTALL)
+        if match:
+            try:
+                data = json.loads(match.group(1))
+            except Exception:
+                raise e
+        else:
+            raise e
     
     # Format HTML lists
     action_html = "".join([f"<li>{a}</li>" for a in data.get("ACTION_LIST", [])])
