@@ -62,6 +62,120 @@ IDEAS_FILE = "ideas.txt"
 POSTS_DIR = "posts"
 TEMPLATE_FILE = "post_template.html"
 
+
+def get_affiliate_box(title, slug):
+    is_marriage = any(k in title for k in ['結婚', '婚活', '入籍', 'プロポーズ', '婚約', 'お見合い']) or any(k in slug for k in ['marriage', 'wedding'])
+    is_matching = any(k in title for k in ['マッチングアプリ', '出会い', 'ペアーズ', 'タップル', 'with', '婚活アプリ']) or any(k in slug for k in ['dating-app', 'matching', 'app-'])
+    is_counsel = any(k in title for k in ['浮気', '不倫', '浮気疑惑', '信用できない', '疑ってしまう', '嫉妬', '束縛', '人間関係', 'モヤモヤ']) or any(k in slug for k in ['affair', 'cheating', 'trust-issues', 'jealousy'])
+    is_fortune = any(k in title for k in ['復縁', '別れ', '未読無視', '既読スルー', '音信不通', '連絡が来ない', '彼の気持ち', '彼の本音', '脈あり', '脈なし', '冷めた', 'LINEが来ない', '片思い', '素っ気ない']) or any(k in slug for k in ['breakup', 'unrequited', 'silent-treatment', 'reconciliation', 'losing-interest'])
+
+    if is_marriage:
+        return """<!-- おすすめの相談窓口（A8自然導線） -->
+            <div class="affiliate-recommend-box" style="background: linear-gradient(135deg, #fff9fb 0%, #fff0f5 100%); border: 2px solid #ffccd8; border-radius: 16px; padding: 22px; margin: 30px 0; box-shadow: 0 4px 15px rgba(214, 51, 132, 0.08);">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="background: #d63384; color: #fff; font-size: 0.75rem; font-weight: bold; padding: 3px 10px; border-radius: 20px;">PR 後悔しない結婚のために</span>
+                    <span style="font-size: 0.75rem; color: #888;">無料パンフレット一括請求・年代別比較</span>
+                </div>
+                <h3 style="font-size: 1.05rem; color: #c2185b; margin: 0 0 10px;">「そろそろ真剣に将来を考えたい」誠実なパートナーと出会うために</h3>
+                <p style="font-size: 0.88rem; color: #444; line-height: 1.7; margin: 0 0 14px;">
+                    遠回りの恋愛に疲れてしまったり、結婚への温度差に悩んだりした時は、同じ熱量で真剣に向き合える環境に身を置くのが一番の近道。各大手の特徴やサポート内容を比べるところから始めましょう。
+                </p>
+                <div style="background: #fff; border-radius: 10px; padding: 12px 16px; margin-bottom: 15px; border-left: 4px solid #d63384; font-size: 0.85rem; color: #555;">
+                    💡 <strong>ゆい姉さんのおすすめ：</strong> 結婚相談所は「最後の手段」ではなく「時間を無駄にしないための賢い選択肢」。まずは自分に合う相談所のタイプを無料で知ることから始めてみてくださいね。
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <a href="https://px.a8.net/svt/ejp?a8mat=4BGVY1+3MZN4I+1PJA+2BCWEQ" rel="nofollow sponsored" style="display: block; text-align: center; background: #d63384; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 30px; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(214, 51, 132, 0.25);">
+                        「結婚相談所比較ネット」であなたにぴったりの相談所を無料診断・資料請求する →
+                    </a>
+                    <a href="marriage-agency-guide.html" style="text-align: center; font-size: 0.82rem; color: #888; text-decoration: underline; margin-top: 4px;">
+                        ※ 30代からの結婚相談所の選び方・失敗しないポイント徹底解説はこちら
+                    </a>
+                </div>
+            </div>"""
+    elif is_matching:
+        return """<!-- おすすめの相談窓口（A8自然導線） -->
+            <div class="affiliate-recommend-box" style="background: linear-gradient(135deg, #fff9fb 0%, #fff0f5 100%); border: 2px solid #ffccd8; border-radius: 16px; padding: 22px; margin: 30px 0; box-shadow: 0 4px 15px rgba(214, 51, 132, 0.08);">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="background: #d63384; color: #fff; font-size: 0.75rem; font-weight: bold; padding: 3px 10px; border-radius: 20px;">PR 大人の真剣な出会いに</span>
+                    <span style="font-size: 0.75rem; color: #888;">女性完全無料・本人確認徹底</span>
+                </div>
+                <h3 style="font-size: 1.05rem; color: #c2185b; margin: 0 0 10px;">「価値観を共有できる人と出会いたい」穏やかな恋を育むマッチング</h3>
+                <p style="font-size: 0.88rem; color: #444; line-height: 1.7; margin: 0 0 14px;">
+                    遊び目的の多いアプリに消耗していませんか？再婚活やシンママ支援、大人の真面目な恋愛を応援するプラットフォームなら、ありのままのあなたを理解してくれるパートナーに出会えます。
+                </p>
+                <div style="background: #fff; border-radius: 10px; padding: 12px 16px; margin-bottom: 15px; border-left: 4px solid #d63384; font-size: 0.85rem; color: #555;">
+                    💡 <strong>ゆい姉さんのおすすめ：</strong> 恋愛は「素の自分」でいられる相手と巡り合えるかがすべて。安心できる環境で、心通い合える出会いを探してみませんか。
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <a href="https://px.a8.net/svt/ejp?a8mat=4BGVY1+3HMQOI+3N2M+67C4I" rel="nofollow sponsored" style="display: block; text-align: center; background: #d63384; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 30px; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(214, 51, 132, 0.25);">
+                        真面目な大人の婚活・恋活アプリ「マリッシュ（marrish）」を無料で試してみる →
+                    </a>
+                </div>
+            </div>"""
+    elif is_counsel:
+        return """<!-- おすすめの相談窓口（A8自然導線） -->
+            <div class="affiliate-recommend-box" style="background: linear-gradient(135deg, #fff9fb 0%, #fff0f5 100%); border: 2px solid #ffccd8; border-radius: 16px; padding: 22px; margin: 30px 0; box-shadow: 0 4px 15px rgba(214, 51, 132, 0.08);">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="background: #d63384; color: #fff; font-size: 0.75rem; font-weight: bold; padding: 3px 10px; border-radius: 20px;">PR 心のモヤモヤを整理する</span>
+                    <span style="font-size: 0.75rem; color: #888;">匿名相談OK・24時間受付</span>
+                </div>
+                <h3 style="font-size: 1.05rem; color: #c2185b; margin: 0 0 10px;">「誰かにこの苦しさを聞いてほしい…」一人で抱え込んでいるあなたへ</h3>
+                <p style="font-size: 0.88rem; color: #444; line-height: 1.7; margin: 0 0 14px;">
+                    パートナーへの不信感や言えない悩み、将来への漠然とした不安。親しい人には心配をかけたくない相談も、プロのカウンセラーに打ち明けることで、絡まった感情が少しずつほどけていきます。
+                </p>
+                <div style="background: #fff; border-radius: 10px; padding: 12px 16px; margin-bottom: 15px; border-left: 4px solid #d63384; font-size: 0.85rem; color: #555;">
+                    💡 <strong>ゆい姉さんのおすすめ：</strong> 自分の気持ちを言葉にするだけでも、心は軽くなるもの。チャットやメール感覚で気軽に相談できる窓口で、安心できる居場所を見つけてくださいね。
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <a href="https://px.a8.net/svt/ejp?a8mat=4BGVY1+33XRRM+2PEO+1BO6EQ" rel="nofollow sponsored" style="display: block; text-align: center; background: #d63384; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 30px; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(214, 51, 132, 0.25);">
+                        「ココナラ占い＆お悩み相談」で専門カウンセラーに気持ちを打ち明けてみる →
+                    </a>
+                </div>
+            </div>"""
+    elif is_fortune:
+        return """<!-- おすすめの相談窓口（A8自然導線） -->
+            <div class="affiliate-recommend-box" style="background: linear-gradient(135deg, #fff9fb 0%, #fff0f5 100%); border: 2px solid #ffccd8; border-radius: 16px; padding: 22px; margin: 30px 0; box-shadow: 0 4px 15px rgba(214, 51, 132, 0.08);">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="background: #d63384; color: #fff; font-size: 0.75rem; font-weight: bold; padding: 3px 10px; border-radius: 20px;">PR 一人で抱えきれない夜に</span>
+                    <span style="font-size: 0.75rem; color: #888;">通話料無料・秘密厳守</span>
+                </div>
+                <h3 style="font-size: 1.05rem; color: #c2185b; margin: 0 0 10px;">「彼の本音がどうしても知りたい…」答えが出ない恋に悩むあなたへ</h3>
+                <p style="font-size: 0.88rem; color: #444; line-height: 1.7; margin: 0 0 14px;">
+                    どれだけ考えても分からない相手の気持ちや、復縁・片思いの進展タイミング。「誰にも言えない本音」を打ち明けて心の荷物を下ろすだけで、次に取るべき行動が澄んで見えてきます。
+                </p>
+                <div style="background: #fff; border-radius: 10px; padding: 12px 16px; margin-bottom: 15px; border-left: 4px solid #d63384; font-size: 0.85rem; color: #555;">
+                    💡 <strong>ゆい姉さんのおすすめ：</strong> 占いは未来を決めるものではなく「自分の本当の望みと相手の心理を整理する鏡」。初回クーポン等を賢く使って、深夜のモヤモヤをスッキリ解消してみてくださいね。
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <a href="https://px.a8.net/svt/ejp?a8mat=4BGVY1+2RFO2A+2PEO+BXYEA" rel="nofollow sponsored" style="display: block; text-align: center; background: #d63384; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 30px; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(214, 51, 132, 0.25);">
+                        今すぐ相談できる「ココナラ電話占い」で彼の心理を聞いてみる（初回特典あり） →
+                    </a>
+                    <a href="phone-fortune-guide.html" style="text-align: center; font-size: 0.82rem; color: #888; text-decoration: underline; margin-top: 4px;">
+                        ※ 電話占いの失敗しない選び方・体験比較ガイドはこちら
+                    </a>
+                </div>
+            </div>"""
+    else:
+        return """<!-- おすすめの相談窓口（A8自然導線） -->
+            <div class="affiliate-recommend-box" style="background: linear-gradient(135deg, #fff9fb 0%, #fff0f5 100%); border: 2px solid #ffccd8; border-radius: 16px; padding: 22px; margin: 30px 0; box-shadow: 0 4px 15px rgba(214, 51, 132, 0.08);">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="background: #d63384; color: #fff; font-size: 0.75rem; font-weight: bold; padding: 3px 10px; border-radius: 20px;">PR 心のモヤモヤを整理する</span>
+                    <span style="font-size: 0.75rem; color: #888;">匿名相談OK・24時間受付</span>
+                </div>
+                <h3 style="font-size: 1.05rem; color: #c2185b; margin: 0 0 10px;">「誰かにこの苦しさを聞いてほしい…」一人で抱え込んでいるあなたへ</h3>
+                <p style="font-size: 0.88rem; color: #444; line-height: 1.7; margin: 0 0 14px;">
+                    パートナーへの不信感や言えない悩み、将来への漠然とした不安。親しい人には心配をかけたくない相談も、プロのカウンセラーに打ち明けることで、絡まった感情が少しずつほどけていきます。
+                </p>
+                <div style="background: #fff; border-radius: 10px; padding: 12px 16px; margin-bottom: 15px; border-left: 4px solid #d63384; font-size: 0.85rem; color: #555;">
+                    💡 <strong>ゆい姉さんのおすすめ：</strong> 自分の気持ちを言葉にするだけでも、心は軽くなるもの。チャットやメール感覚で気軽に相談できる窓口で、安心できる居場所を見つけてくださいね。
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <a href="https://px.a8.net/svt/ejp?a8mat=4BGVY1+33XRRM+2PEO+1BO6EQ" rel="nofollow sponsored" style="display: block; text-align: center; background: #d63384; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 30px; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(214, 51, 132, 0.25);">
+                        「ココナラ占い＆お悩み相談」で専門カウンセラーに気持ちを打ち明けてみる →
+                    </a>
+                </div>
+            </div>"""
+
 def generate_slug(topic, date_str):
     slug = topic.lower().replace(" ", "-").replace("'", "").replace("?", "").replace("!", "")
     slug = re.sub(r'[^a-z0-9-]', '', slug)
