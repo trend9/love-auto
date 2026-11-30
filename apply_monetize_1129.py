@@ -95,7 +95,7 @@ HTML_MARRISH = '''<!-- おすすめの相談窓口（A8自然導線） -->
                     💡 <strong>ゆい姉さんのおすすめ：</strong> 恋愛は「素の自分」でいられる相手と巡り合えるかがすべて。安心できる環境で、心通い合える出会いを探してみませんか。
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px;">
-                    <a href="https://px.a8.net/svt/ejp?a8mat=4BGVY1+3HMQOI+3N2M+67C4I" rel="nofollow sponsored" style="display: block; text-align: center; background: #d63384; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 30px; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(214, 51, 132, 0.25);">
+                    <a href="https://px.a8.net/svt/ejp?a8mat=DISABLED_MARRISH_LINK" rel="nofollow sponsored" style="display: block; text-align: center; background: #d63384; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 30px; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(214, 51, 132, 0.25);">
                         真面目な大人の婚活・恋活アプリ「マリッシュ（marrish）」を無料で試してみる →
                     </a>
                 </div>
