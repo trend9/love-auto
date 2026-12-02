@@ -11,16 +11,13 @@ import ssl
 # --- Gemini API Models to Rotate ---
 # Gemini 1.5系は完全廃止済みのため使用禁止。最新対応モデルをローテーション
 GEMINI_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
+    "gemini-4-carbon",
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
     "gemini-2.5-pro",
-    "gemini-3-flash",
-    "gemini-3.1-pro",
-    "gemini-3.1-flash-lite",
-    "gemini-3.5-flash",
-    "gemini-3.5-flash-lite",
-    "gemini-3.6-flash",
-    "gemini-3.7-flash"
 ]
 
 # --- Configuration ---
