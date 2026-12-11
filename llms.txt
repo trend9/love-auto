@@ -138,3 +138,5 @@
 - [マッチングアプリに疲れた30代女性へ｜メッセージ地獄を抜ける婚活の選び方](https://yui-love.vercel.app/posts/dating-app-tired.html): マッチングアプリの婚活に疲れた30代女性へ。メッセージのやり取りで消耗する理由を整理し、休む選択肢と「会うこと」から始める婚活への切り替え方をまとめました。
 - [30代で結婚相談所は遅い？早い？結婚に焦る女性が知っておきたい本当の期限](https://yui-love.vercel.app/posts/marriage-agency-too-late.html): 30代で結婚相談所に入るのは遅いのか、まだ早いのか。結婚に焦る女性へ。その不安の正体を整理し、オンライン型の始めやすさと、焦っているときほど避けたい判断ミス、今日からできる進め方をまとめました。
 - [クリスマスに彼氏が会ってくれない30代へ](https://yui-love.vercel.app/posts/christmas-solo-trip.html): クリスマスに彼氏が会ってくれないと落ち込む30代女性へ。会ってくれない理由を考え続けるより、自分のクリスマスを自分で決めるための考え方と過ごし方をまとめました。
+- [年末年始の帰省が憂鬱な30代へ｜親の「結婚はまだ？」に消耗しない答え方](https://yui-love.vercel.app/posts/parents-marriage-pressure.html)
+- [婚活に疲れた30代女性へ｜休むことと諦めることは違う](https://yui-love.vercel.app/posts/konkatsu-tired-30s.html)
