@@ -12,7 +12,7 @@
 - **Total Articles**: 104 件（＋メインページ 7 件）
 
 ## Main Pages
-- [ゆい姉さんの相談室](https://yui-love.vercel.app/index.html)
+- [ゆい姉さんの相談室](https://yui-love.vercel.app/)
 - [相談アーカイブ](https://yui-love.vercel.app/archive.html): 過去の恋愛相談一覧です。あなたの悩みに関連する記事を探してみてください。
 - [ゆい姉さんのプロフィール](https://yui-love.vercel.app/profile.html)
 - [片思いの悩み専門相談室](https://yui-love.vercel.app/unrequited-love.html): 片思いが進まない理由は、男の本音を知らずに感情のまま動いてしまうから。脈ありサインの見分け方、距離の縮め方、告白のタイミング、諦めどきまで、ゆい姉さんが生存戦略として解説します。
