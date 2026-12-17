@@ -8,7 +8,7 @@
 ## Site Information
 - **Domain**: https://yui-love.vercel.app
 - **Sitemap**: https://yui-love.vercel.app/sitemap.xml
-- **Last Mod**: 2026-12-07
+- **Last Mod**: 2026-12-17
 - **Total Articles**: 104 件（＋メインページ 7 件）
 
 ## Main Pages
@@ -50,6 +50,7 @@
 - [社内恋愛の進め方完全ガイド](https://yui-love.vercel.app/posts/workplace-crush.html): 社内恋愛の進め方完全ガイド。職場の上司・同僚への片思い、年上の上司・先輩との社内恋愛、バレないための秘訣、コミュニケーションのズレ、別れた後の対処法、結婚への進み方まで、11のシチュエーション別に具体的な行動を恋愛相談のプロ・ゆい姉さんが丁寧に解説します。
 
 ## Service Reviews（サービスレビュー）
+- [マッチングアプリの会話が毎回3往復で終わる、私の何がいけないの？](https://yui-love.vercel.app/posts/matching-app-conversation-ends-30s.html): マッチングアプリで会話が3往復で終わり、自分を責めてしまう30代女性へ。途切れる理由を相手の温度・話題の有無・場所の設計の3つに分けて見直し、返信の型と、共通の趣味から話せる出会いの選び方、料金と安全面の確認点までまとめました。
 - [普通のマッチングアプリに疲れたら](https://yui-love.vercel.app/posts/archers-matching-app.html): メッセージのやり取り疲れやヤリモク・既婚者への不安に悩む女性へ。結婚相談所ではなく「審査制の紹介型マッチングアプリ」であるArchers（アーチャーズ）の特徴・仕組み・向いている人をゆい姉さんが本音解説。
 - [恋愛の苦しさ・不安から心を救う](https://yui-love.vercel.app/posts/kimochi-online-counseling.html): 恋愛で相手に依存してしまう、自己肯定感が低くて不安が消えない女性へ。友達や家族には話せない深い悩みをプロの心理カウンセラーに相談する価値と、オンライン心理カウンセリングKimochiの特徴をゆい姉さんが本音解説。
 - [趣味を隠さない婚活のススメ](https://yui-love.vercel.app/posts/otakon-dating-service.html): アニメ・ゲーム・マンガなどのオタク趣味を隠して婚活することに疲れた男女へ。趣味を堂々とオープンにして価値観の合うパートナーと出会えるオタク特化型結婚相談所・婚活サービス『ヲタ婚』の仕組み・料金・成婚の秘訣をゆい姉さんが本音解説。
