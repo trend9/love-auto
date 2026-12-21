@@ -8,7 +8,7 @@
 ## Site Information
 - **Domain**: https://yui-love.vercel.app
 - **Sitemap**: https://yui-love.vercel.app/sitemap.xml
-- **Last Mod**: 2026-12-19
+- **Last Mod**: 2026-12-21
 - **Total Articles**: 104 件（＋メインページ 7 件）
 
 ## Main Pages
@@ -139,5 +139,5 @@
 - [マッチングアプリに疲れた30代女性へ｜メッセージ地獄を抜ける婚活の選び方](https://yui-love.vercel.app/posts/dating-app-tired.html): マッチングアプリの婚活に疲れた30代女性へ。メッセージのやり取りで消耗する理由を整理し、休む選択肢と「会うこと」から始める婚活への切り替え方をまとめました。
 - [30代で結婚相談所は遅い？早い？結婚に焦る女性が知っておきたい本当の期限](https://yui-love.vercel.app/posts/marriage-agency-too-late.html): 30代で結婚相談所に入るのは遅いのか、まだ早いのか。結婚に焦る女性へ。その不安の正体を整理し、オンライン型の始めやすさと、焦っているときほど避けたい判断ミス、今日からできる進め方をまとめました。
 - [クリスマスに彼氏が会ってくれない30代へ](https://yui-love.vercel.app/posts/christmas-solo-trip.html): クリスマスに彼氏が会ってくれないと落ち込む30代女性へ。会ってくれない理由を考え続けるより、自分のクリスマスを自分で決めるための考え方と過ごし方をまとめました。
-- [帰省のたびに親から「結婚はまだ？」と聞かれてつらい](https://yui-love.vercel.app/posts/parents-marriage-pressure.html): 実家へ帰るたびに結婚を催促され、親の心配も分かるからこそ苦しくなる30代へ。相手別の返し方と、帰省前から帰宅後まで自分を守る線引きを整理します。
+- [年末年始の帰省、親に「結婚はまだ？」と聞かれるのがつらい](https://yui-love.vercel.app/posts/parents-marriage-pressure.html): 年末年始の帰省で親や親戚に「結婚はまだ？」と聞かれ、実家にいる間ずっと消耗してしまう30代へ。大晦日から三が日の場面別に、話す範囲と滞在時間、既婚の兄弟姉妹と比べられたときの区切り方、帰宅後1月に焦りで予定を詰め込まない整え方まで整理します。
 - [婚活に疲れた30代、もうやめたいと思う夜に](https://yui-love.vercel.app/posts/konkatsu-tired-30s.html): 婚活に疲れた30代女性へ。疲れの正体を3つに分けて整理し、休む・続ける・場所を変えるの判断基準と、無理なく再開するための選び直し方をまとめました。
