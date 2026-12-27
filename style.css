@@ -501,3 +501,112 @@ header h1 {
 @media (max-width: 1100px) {
     .site-wrapper > main, .site-wrapper > .sidebar-left, .site-wrapper > .sidebar-right, .site-wrapper > .mobile-ad-area { grid-column: 1; grid-row: auto; }
 }
+
+/* =====================================================
+   レスポンシブ修正（2026-12-27）
+   マックスワイド: サイト全体 1400px / 本文コンテナ 800px
+   スマホでは画面幅いっぱいに収め、横はみ出しを止める
+===================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+.site-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.site-wrapper > main {
+    min-width: 0;
+    width: 100%;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+table {
+    max-width: 100%;
+}
+
+@media (max-width: 1100px) {
+    .site-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .site-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    main {
+        padding: 12px !important;
+        min-width: 0;
+    }
+
+    .container {
+        padding: 16px;
+    }
+
+    .site-intro,
+    .article-wrapper {
+        padding: 24px 16px;
+    }
+
+    .article-intro,
+    .article-advice-box {
+        padding: 16px;
+    }
+
+    .archive-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .category-tabs {
+        margin: 0 0 20px;
+        padding: 10px 0;
+        max-width: 100%;
+    }
+
+    /* インライン style の min-width:600px 等の表を、
+       ページ全体ではなく表の中だけで横スクロールさせる */
+    table {
+        display: block;
+        width: 100% !important;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    h1,
+    h2,
+    h3,
+    .breadcrumb,
+    .post-card .title {
+        overflow-wrap: anywhere;
+    }
+
+    .post-nav {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}

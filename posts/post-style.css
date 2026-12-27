@@ -223,3 +223,46 @@ body {
         width: 100%;
     }
 }
+/* =====================================================
+   レスポンシブ修正（2026-12-27）
+   記事本文のマックスワイドは 800px（padding込み）
+===================================================== */
+.post-container {
+    width: 100%;
+    max-width: 800px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.post-title,
+.section-title,
+.breadcrumb {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .post-container {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 24px 16px;
+    }
+
+    .post-title {
+        font-size: 1.35rem;
+        line-height: 1.5;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+        line-height: 1.5;
+    }
+
+    .post-lead {
+        padding: 16px;
+    }
+
+    .breadcrumb {
+        line-height: 1.7;
+    }
+}
