@@ -814,5 +814,21 @@ const questionsData = [
         "date": "2026.02.13",
         "url": "posts/workplace-crush.html",
         "priority": 31
+    },
+    {
+        "title": "彼氏が飲み会で連絡なし、女性もいるかもと思うと眠れない夜がつらい30代",
+        "description": "連絡なし・帰宅時間不明・女性同席への不安を分け、事前の約束は1つだけにする方法と当日の過ごし方、翌日の伝え方を整理しました。",
+        "category": "彼氏・彼女",
+        "date": "2026.12.27",
+        "url": "posts/boyfriend-drinking-party-anxiety.html",
+        "priority": 103
+    },
+    {
+        "title": "電話占いをやめたいのに、請求が怖くてもまたかけてしまう自分が怖い30代",
+        "description": "回数・金額・時間の増え方を見る自己チェックと、月の上限・1回の分数の決め方、距離の置き方と相談先を整理しました。",
+        "category": "心の整理",
+        "date": "2026.12.27",
+        "url": "posts/phone-fortune-dependence.html",
+        "priority": 104
     }
 ];
