@@ -265,4 +265,23 @@ body {
     .breadcrumb {
         line-height: 1.7;
     }
+
+    /* インライン min-width:600px の表は、表本体の min-width を解除し、
+       内側だけ600pxにして表内横スクロールで読めるようにする */
+    table {
+        display: block;
+        width: 100% !important;
+        max-width: 100%;
+        min-width: 0 !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table > thead,
+    table > tbody,
+    table > tfoot {
+        display: table;
+        width: 600px;
+        min-width: 600px;
+    }
 }

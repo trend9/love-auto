@@ -588,13 +588,24 @@ table {
     }
 
     /* インライン style の min-width:600px 等の表を、
-       ページ全体ではなく表の中だけで横スクロールさせる */
+       ページ全体ではなく表の中だけで横スクロールさせる。
+       表本体の min-width を解除しないと箱自体が600pxに広がり、
+       右列が切り取られてスクロールも効かない（2026-12-27検品で確認） */
     table {
         display: block;
         width: 100% !important;
         max-width: 100%;
+        min-width: 0 !important;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
+    }
+
+    table > thead,
+    table > tbody,
+    table > tfoot {
+        display: table;
+        width: 600px;
+        min-width: 600px;
     }
 
     h1,
