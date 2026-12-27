@@ -621,3 +621,113 @@ table {
         gap: 10px;
     }
 }
+
+
+/* =====================================================
+   一覧の読みやすさ改善（2026-12-27）
+   カテゴリタブを折り返し表示にし、カードの余白・行間を整える
+===================================================== */
+.category-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 8px;
+}
+
+.cat-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    line-height: 1.4;
+}
+
+.cat-count {
+    font-size: 0.75rem;
+    font-weight: bold;
+    background: #fff0f5;
+    color: #d63384;
+    border-radius: 999px;
+    padding: 1px 7px;
+}
+
+.cat-tab.active .cat-count {
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+
+.archive-grid {
+    align-items: stretch;
+    gap: 16px;
+}
+
+.archive-grid .post-card {
+    height: 100%;
+    margin-bottom: 0;
+    padding: 18px;
+}
+
+.post-card .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.post-card .card-cat {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #d63384;
+    background: #fff0f5;
+    border-radius: 999px;
+    padding: 2px 9px;
+    white-space: nowrap;
+}
+
+.post-card .date {
+    color: #999;
+    white-space: nowrap;
+}
+
+.post-card .title {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+.post-card .description {
+    font-size: 0.88rem;
+    color: #555;
+    line-height: 1.65;
+    margin-top: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .category-tabs {
+        margin: 0 0 16px;
+        padding: 6px 0;
+    }
+
+    .cat-tab {
+        padding: 7px 12px;
+        font-size: 0.85rem;
+    }
+
+    .archive-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .archive-grid .post-card {
+        padding: 16px;
+    }
+
+    .post-card .title {
+        font-size: 1rem;
+    }
+}

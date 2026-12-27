@@ -107,13 +107,15 @@
 
             <!-- カテゴリータブ -->
             <div class="category-tabs" id="category-tabs">
-                <button class="cat-tab active" onclick="filterByCat('すべて', this)">すべて</button>
-                <button class="cat-tab" onclick="filterByCat('片思い', this)">片思い</button>
-                <button class="cat-tab" onclick="filterByCat('彼氏・彼女', this)">彼氏・彼女</button>
-                <button class="cat-tab" onclick="filterByCat('結婚', this)">結婚</button>
-                <button class="cat-tab" onclick="filterByCat('出会い', this)">出会い</button>
-                <button class="cat-tab" onclick="filterByCat('復縁・別れ', this)">復縁・別れ</button>
-                <button class="cat-tab" onclick="filterByCat('夜の悩み', this)">夜の悩み</button>
+                <button class="cat-tab active" data-cat="すべて" onclick="filterByCat('すべて', this)">すべて</button>
+                <button class="cat-tab" data-cat="片思い" onclick="filterByCat('片思い', this)">片思い</button>
+                <button class="cat-tab" data-cat="彼氏・彼女" onclick="filterByCat('彼氏・彼女', this)">彼氏・彼女</button>
+                <button class="cat-tab" data-cat="結婚・将来" onclick="filterByCat('結婚・将来', this)">結婚・将来</button>
+                <button class="cat-tab" data-cat="出会い・婚活" onclick="filterByCat('出会い・婚活', this)">出会い・婚活</button>
+                <button class="cat-tab" data-cat="復縁・別れ" onclick="filterByCat('復縁・別れ', this)">復縁・別れ</button>
+                <button class="cat-tab" data-cat="夜の悩み" onclick="filterByCat('夜の悩み', this)">夜の悩み</button>
+                <button class="cat-tab" data-cat="心の整理" onclick="filterByCat('心の整理', this)">心の整理</button>
+                <button class="cat-tab" data-cat="暮らし・家族" onclick="filterByCat('暮らし・家族', this)">暮らし・家族</button>
             </div>
 
             <div id="latest-posts-list" style="margin: 20px 0;">
@@ -206,21 +208,23 @@
         }
 
         let allPosts = [];
-        const mapping = {
-            '片思い': ['片思い', '初デート', '告白'],
-            '彼氏・彼女': ['付き合って3ヶ月', '付き合って1年', '不信感', '信頼関係', '嫉妬', '浮気'],
-            '結婚': ['結婚', '結婚前', '義実家', '義理'],
-            '出会い': ['マッチングアプリ', '出会い', '合コン'],
-            '復縁・別れ': ['別れ', '別れた後', '元彼', '復縁'],
-            '夜の悩み': ['夜の', 'セフレ', '性生活', '都合のいい関係']
-        };
+        // カテゴリは data/questions.js の category 欄で決める（2026-12-27 読みやすさ改善）
+        const CATEGORIES = ['片思い', '彼氏・彼女', '結婚・将来', '出会い・婚活', '復縁・別れ', '夜の悩み', '心の整理', '暮らし・家族'];
 
         function getCategory(post) {
-            const content = post.title + post.description;
-            for (const [cat, keywords] of Object.entries(mapping)) {
-                if (keywords.some(k => content.includes(k))) return cat;
-            }
-            return 'その他';
+            return CATEGORIES.includes(post.category) ? post.category : '心の整理';
+        }
+
+        function updateCategoryCounts() {
+            const now = new Date();
+            const jstNow = new Date(now.getTime() + (9 * 60 * 60 * 1000));
+            const todayStr = jstNow.toISOString().split('T')[0].replace(/-/g, '.');
+            const livePosts = allPosts.filter(post => post.date <= todayStr);
+            document.querySelectorAll('.cat-tab[data-cat]').forEach(btn => {
+                const cat = btn.dataset.cat;
+                const count = cat === 'すべて' ? livePosts.length : livePosts.filter(post => getCategory(post) === cat).length;
+                btn.innerHTML = `${cat}<span class="cat-count">${count}</span>`;
+            });
         }
 
         function filterByCat(cat, btn) {
@@ -266,6 +270,7 @@
         // 記事読み込み (questions.jsから取得)
         if (typeof questionsData !== 'undefined') {
             allPosts = questionsData;
+            updateCategoryCounts();
             renderPosts();
         } else {
             document.getElementById('latest-posts-list').innerHTML = '<p>読み込みに失敗しちゃった。リロードしてみてね。</p>';
