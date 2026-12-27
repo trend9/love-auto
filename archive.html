@@ -246,12 +246,8 @@
 
         // 記事読み込み (questions.jsから取得)
         if (typeof questionsData !== 'undefined') {
-            // 日付降順にソート（念のため）
-            allPosts = questionsData.sort((a, b) => {
-                const dateA = a.date.replace(/\./g, '/');
-                const dateB = b.date.replace(/\./g, '/');
-                return new Date(dateB) - new Date(dateA);
-            });
+            // おすすめ順（data/questions.js の priority 昇順、2026-12-27）
+            allPosts = [...questionsData].sort((a, b) => (a.priority ?? 9999) - (b.priority ?? 9999));
 
             updateCategoryCounts();
 
